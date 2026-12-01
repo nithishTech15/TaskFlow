@@ -20,6 +20,35 @@
 - ⏰ **Local Exact Alarm Notifications**: Integrated Android `AlarmManager` and `NotificationChannel` (`TaskAlarmReceiver`) to deliver exact local alarm notifications with sound and vibration at scheduled task times.
 
 ---
+## 📸 App Screenshots
+
+### Start & Sign-in Flow
+<p align="center">
+  <img src="docs/screenshots/01-splash.png" width="22%" alt="Splash"/>
+  <img src="docs/screenshots/02-onboarding.png" width="22%" alt="Onboarding"/>
+  <img src="docs/screenshots/03-login.png" width="22%" alt="Login"/>
+  <img src="docs/screenshots/04-signup.png" width="22%" alt="Sign Up"/>
+</p>
+
+### Core Experience
+<p align="center">
+  <img src="docs/screenshots/05-home.png" width="22%" alt="Home"/>
+  <img src="docs/screenshots/06-ai-assistant.png" width="22%" alt="AI Assistant"/>
+  <img src="docs/screenshots/07-new-task.png" width="22%" alt="New Task"/>
+  <img src="docs/screenshots/08-task-detail.png" width="22%" alt="Task Detail"/>
+</p>
+
+### More Screens
+<p align="center">
+  <img src="docs/screenshots/09-focus.png" width="22%" alt="Focus Timer"/>
+  <img src="docs/screenshots/10-insights.png" width="22%" alt="Insights"/>
+  <img src="docs/screenshots/11-plan.png" width="22%" alt="Plan"/>
+  <img src="docs/screenshots/12-all-tasks.png" width="22%" alt="All Tasks"/>
+</p>
+<p align="center">
+  <img src="docs/screenshots/13-projects.png" width="22%" alt="Projects"/>
+  <img src="docs/screenshots/14-profile.png" width="22%" alt="Profile & Settings"/>
+</p>
 
 ## 🏗️ Architecture Overview
 

@@ -1,6 +1,8 @@
 package com.taskflow.ui.Entry
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,7 +31,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -44,7 +45,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -53,7 +53,12 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.taskflow.R
+import com.taskflow.ui.theme.AccentIndigo
+import com.taskflow.ui.theme.DarkBgBase
+import com.taskflow.ui.theme.DarkCardBorder
+import com.taskflow.ui.theme.DarkCardSurface
+import com.taskflow.ui.theme.DarkInputBg
+import com.taskflow.ui.theme.SplashSubtitleColor
 
 @Composable
 fun LoginScreen(
@@ -71,7 +76,7 @@ fun LoginScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFFF5F7FB))
+            .background(DarkBgBase)
             .padding(horizontal = 24.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -85,16 +90,17 @@ fun LoginScreen(
             // App Badge / Icon Header
             Box(
                 modifier = Modifier
-                    .size(72.dp)
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(Color(0xFFEEF2FF)),
+                    .size(76.dp)
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(DarkCardSurface)
+                    .border(1.dp, DarkCardBorder, RoundedCornerShape(22.dp)),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     imageVector = Icons.Rounded.AutoAwesome,
                     contentDescription = null,
-                    tint = Color(0xFF4338CA),
-                    modifier = Modifier.size(40.dp),
+                    tint = AccentIndigo,
+                    modifier = Modifier.size(42.dp),
                 )
             }
 
@@ -104,7 +110,7 @@ fun LoginScreen(
                 text = "Welcome to TaskFlow",
                 fontSize = 26.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF0F172A),
+                color = Color.White,
                 textAlign = TextAlign.Center,
             )
 
@@ -113,7 +119,7 @@ fun LoginScreen(
             Text(
                 text = "Sign in or create an account to start planning smarter with AI",
                 fontSize = 14.sp,
-                color = Color(0xFF64748B),
+                color = SplashSubtitleColor,
                 textAlign = TextAlign.Center,
                 lineHeight = 20.sp,
             )
@@ -126,13 +132,13 @@ fun LoginScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 16.dp),
-                    color = Color(0xFFFEF2F2),
+                    color = Color(0xFF450A0A),
                     shape = RoundedCornerShape(12.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFFECACA)),
+                    border = BorderStroke(1.dp, Color(0xFF991B1B)),
                 ) {
                     Text(
                         text = errorMessage.orEmpty(),
-                        color = Color(0xFFDC2626),
+                        color = Color(0xFFFCA5A5),
                         fontSize = 13.sp,
                         modifier = Modifier.padding(12.dp),
                         textAlign = TextAlign.Center,
@@ -147,23 +153,25 @@ fun LoginScreen(
                     name = it
                     errorMessage = null
                 },
-                label = { Text("Full Name") },
-                placeholder = { Text("John Doe") },
+                label = { Text("Full Name", color = SplashSubtitleColor) },
+                placeholder = { Text("John Doe", color = Color(0xFF64748B)) },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Default.Person,
                         contentDescription = null,
-                        tint = Color(0xFF64748B),
+                        tint = SplashSubtitleColor,
                     )
                 },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                 shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color(0xFF4338CA),
-                    unfocusedBorderColor = Color(0xFFCBD5E1),
-                    focusedContainerColor = Color.White,
-                    unfocusedContainerColor = Color.White,
+                    focusedBorderColor = AccentIndigo,
+                    unfocusedBorderColor = DarkCardBorder,
+                    focusedContainerColor = DarkInputBg,
+                    unfocusedContainerColor = DarkInputBg,
+                    focusedTextColor = Color.White,
+                    unfocusedTextColor = Color.White,
                 ),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -177,13 +185,13 @@ fun LoginScreen(
                     email = it
                     errorMessage = null
                 },
-                label = { Text("Email ID") },
-                placeholder = { Text("name@example.com") },
+                label = { Text("Email ID", color = SplashSubtitleColor) },
+                placeholder = { Text("name@example.com", color = Color(0xFF64748B)) },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Default.Email,
                         contentDescription = null,
-                        tint = Color(0xFF64748B),
+                        tint = SplashSubtitleColor,
                     )
                 },
                 singleLine = true,
@@ -193,10 +201,12 @@ fun LoginScreen(
                 ),
                 shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color(0xFF4338CA),
-                    unfocusedBorderColor = Color(0xFFCBD5E1),
-                    focusedContainerColor = Color.White,
-                    unfocusedContainerColor = Color.White,
+                    focusedBorderColor = AccentIndigo,
+                    unfocusedBorderColor = DarkCardBorder,
+                    focusedContainerColor = DarkInputBg,
+                    unfocusedContainerColor = DarkInputBg,
+                    focusedTextColor = Color.White,
+                    unfocusedTextColor = Color.White,
                 ),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -210,13 +220,13 @@ fun LoginScreen(
                     password = it
                     errorMessage = null
                 },
-                label = { Text("Password") },
-                placeholder = { Text("••••••••") },
+                label = { Text("Password", color = SplashSubtitleColor) },
+                placeholder = { Text("••••••••", color = Color(0xFF64748B)) },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Default.Lock,
                         contentDescription = null,
-                        tint = Color(0xFF64748B),
+                        tint = SplashSubtitleColor,
                     )
                 },
                 trailingIcon = {
@@ -224,7 +234,7 @@ fun LoginScreen(
                         Icon(
                             imageVector = if (isPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
                             contentDescription = "Toggle password visibility",
-                            tint = Color(0xFF64748B),
+                            tint = SplashSubtitleColor,
                         )
                     }
                 },
@@ -236,10 +246,12 @@ fun LoginScreen(
                 ),
                 shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color(0xFF4338CA),
-                    unfocusedBorderColor = Color(0xFFCBD5E1),
-                    focusedContainerColor = Color.White,
-                    unfocusedContainerColor = Color.White,
+                    focusedBorderColor = AccentIndigo,
+                    unfocusedBorderColor = DarkCardBorder,
+                    focusedContainerColor = DarkInputBg,
+                    unfocusedContainerColor = DarkInputBg,
+                    focusedTextColor = Color.White,
+                    unfocusedTextColor = Color.White,
                 ),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -264,7 +276,7 @@ fun LoginScreen(
                     .height(52.dp),
                 shape = RoundedCornerShape(24.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF4338CA),
+                    containerColor = AccentIndigo,
                     contentColor = Color.White,
                 ),
             ) {
@@ -284,18 +296,18 @@ fun LoginScreen(
             ) {
                 HorizontalDivider(
                     modifier = Modifier.weight(1f),
-                    color = Color(0xFFE2E8F0),
+                    color = Color(0xFF334155),
                 )
                 Text(
                     text = " OR ",
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFF64748B),
                     modifier = Modifier.padding(horizontal = 12.dp),
                 )
                 HorizontalDivider(
                     modifier = Modifier.weight(1f),
-                    color = Color(0xFFE2E8F0),
+                    color = Color(0xFF334155),
                 )
             }
 
@@ -313,10 +325,10 @@ fun LoginScreen(
                     .fillMaxWidth()
                     .height(52.dp),
                 shape = RoundedCornerShape(24.dp),
-                border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFFCBD5E1)),
+                border = BorderStroke(1.5.dp, DarkCardBorder),
                 colors = ButtonDefaults.outlinedButtonColors(
-                    containerColor = Color.White,
-                    contentColor = Color(0xFF1E293B),
+                    containerColor = DarkCardSurface,
+                    contentColor = Color.White,
                 ),
             ) {
                 Row(

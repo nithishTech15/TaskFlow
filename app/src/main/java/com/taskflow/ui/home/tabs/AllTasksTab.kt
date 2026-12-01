@@ -1,6 +1,7 @@
 package com.taskflow.ui.home.tabs
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -53,7 +54,14 @@ import com.taskflow.domain.model.Priority
 import com.taskflow.domain.model.Task
 import com.taskflow.ui.task.TaskFilter
 import com.taskflow.ui.task.TaskViewModel
-import com.taskflow.ui.theme.PrimaryBlue
+import com.taskflow.ui.theme.AccentCyan
+import com.taskflow.ui.theme.AccentIndigo
+import com.taskflow.ui.theme.DarkBgBase
+import com.taskflow.ui.theme.DarkCardBorder
+import com.taskflow.ui.theme.DarkCardSurface
+import com.taskflow.ui.theme.DarkInputBg
+import com.taskflow.ui.theme.DarkTextSecondary
+import com.taskflow.ui.theme.SplashSubtitleColor
 
 @Composable
 fun AllTasksTab(
@@ -68,7 +76,7 @@ fun AllTasksTab(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFFF8FAFC))
+            .background(DarkBgBase)
             .padding(horizontal = 20.dp),
     ) {
         Spacer(modifier = Modifier.height(16.dp))
@@ -77,30 +85,32 @@ fun AllTasksTab(
             text = "All tasks",
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF0F172A),
+            color = Color.White,
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Search Bar matching design screenshot
+        // Search Bar matching Dark Splash Theme
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { viewModel.setSearchQuery(it) },
-            placeholder = { Text("Search tasks", color = Color(0xFF94A3B8)) },
+            placeholder = { Text("Search tasks", color = DarkTextSecondary) },
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Search,
                     contentDescription = null,
-                    tint = Color(0xFF94A3B8),
+                    tint = DarkTextSecondary,
                 )
             },
             singleLine = true,
             shape = RoundedCornerShape(24.dp),
             colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = Color.Transparent,
-                unfocusedBorderColor = Color.Transparent,
-                focusedContainerColor = Color.White,
-                unfocusedContainerColor = Color.White,
+                focusedBorderColor = AccentIndigo,
+                unfocusedBorderColor = DarkCardBorder,
+                focusedContainerColor = DarkCardSurface,
+                unfocusedContainerColor = DarkCardSurface,
+                focusedTextColor = Color.White,
+                unfocusedTextColor = Color.White,
             ),
             modifier = Modifier.fillMaxWidth(),
         )
@@ -125,12 +135,16 @@ fun AllTasksTab(
                     },
                     shape = RoundedCornerShape(20.dp),
                     colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = PrimaryBlue,
+                        selectedContainerColor = AccentIndigo,
                         selectedLabelColor = Color.White,
-                        containerColor = Color(0xFFEEF2FF),
-                        labelColor = PrimaryBlue,
+                        containerColor = DarkInputBg,
+                        labelColor = SplashSubtitleColor,
                     ),
-                    border = null,
+                    border = FilterChipDefaults.filterChipBorder(
+                        enabled = true,
+                        selected = isSelected,
+                        borderColor = DarkCardBorder,
+                    ),
                 )
             }
         }
@@ -150,7 +164,7 @@ fun AllTasksTab(
                     text = "No tasks found",
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Medium,
-                    color = Color(0xFF94A3B8),
+                    color = DarkTextSecondary,
                 )
             }
         } else {
@@ -175,16 +189,17 @@ fun AllTasksTab(
         val substeps = viewModel.getTaskSubsteps(task.title)
         AlertDialog(
             onDismissRequest = { selectedTaskForBreakdown = null },
+            containerColor = DarkCardSurface,
             title = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = Icons.Rounded.AutoAwesome,
                         contentDescription = null,
-                        tint = PrimaryBlue,
+                        tint = AccentIndigo,
                         modifier = Modifier.size(20.dp),
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("SLM AI Task Breakdown", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    Text("SLM AI Task Breakdown", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color.White)
                 }
             },
             text = {
@@ -193,24 +208,24 @@ fun AllTasksTab(
                         text = "Goal: ${task.title}",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color(0xFF0F172A),
+                        color = Color.White,
                     )
                     Text(
                         text = "AI Sub-Steps:",
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
-                        color = Color(0xFF64748B),
+                        color = SplashSubtitleColor,
                     )
                     substeps.forEachIndexed { index, step ->
                         Surface(
                             shape = RoundedCornerShape(12.dp),
-                            color = Color(0xFFF1F5F9),
-                            modifier = Modifier.fillMaxWidth(),
+                            color = DarkInputBg,
+                            modifier = Modifier.fillMaxWidth().border(1.dp, DarkCardBorder, RoundedCornerShape(12.dp)),
                         ) {
                             Text(
                                 text = "${index + 1}. $step",
                                 fontSize = 13.sp,
-                                color = Color(0xFF334155),
+                                color = Color.White,
                                 modifier = Modifier.padding(10.dp),
                             )
                         }
@@ -220,7 +235,7 @@ fun AllTasksTab(
             confirmButton = {
                 Button(
                     onClick = { selectedTaskForBreakdown = null },
-                    colors = ButtonDefaults.buttonColors(containerColor = PrimaryBlue),
+                    colors = ButtonDefaults.buttonColors(containerColor = AccentIndigo),
                 ) {
                     Text("Done")
                 }
@@ -237,10 +252,12 @@ fun TaskCardItem(
     onAiAnalyze: () -> Unit = {},
 ) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(1.dp, DarkCardBorder, RoundedCornerShape(20.dp)),
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.5.dp),
+        colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
@@ -254,8 +271,8 @@ fun TaskCardItem(
                     checked = task.isCompleted,
                     onCheckedChange = onToggleComplete,
                     colors = CheckboxDefaults.colors(
-                        checkedColor = PrimaryBlue,
-                        uncheckedColor = Color(0xFFCBD5E1),
+                        checkedColor = AccentIndigo,
+                        uncheckedColor = DarkTextSecondary,
                     ),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
@@ -264,14 +281,14 @@ fun TaskCardItem(
                         text = task.title,
                         fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = if (task.isCompleted) Color(0xFF94A3B8) else Color(0xFF0F172A),
+                        color = if (task.isCompleted) DarkTextSecondary else Color.White,
                     )
                     if (task.description.isNotBlank()) {
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
                             text = task.description,
                             fontSize = 13.sp,
-                            color = Color(0xFF64748B),
+                            color = SplashSubtitleColor,
                         )
                     }
                 }
@@ -279,7 +296,7 @@ fun TaskCardItem(
                     Icon(
                         imageVector = Icons.Default.Delete,
                         contentDescription = "Delete Task",
-                        tint = Color(0xFFEF4444),
+                        tint = Color(0xFFFCA5A5),
                     )
                 }
             }
@@ -295,27 +312,27 @@ fun TaskCardItem(
                 // Category Indicator Badge
                 TaskBadge(
                     text = "${task.category.emoji} ${task.category.label}",
-                    bg = Color(0xFFF1F5F9),
-                    textColor = Color(0xFF475569),
+                    bg = DarkInputBg,
+                    textColor = SplashSubtitleColor,
                 )
 
                 // Priority Badge
                 val (pColor, pText) = when (task.priority) {
-                    Priority.HIGH -> Color(0xFFEF4444) to "High"
-                    Priority.MEDIUM -> PrimaryBlue to "Medium"
-                    Priority.LOW -> Color(0xFF64748B) to "Low"
+                    Priority.HIGH -> Color(0xFFF87171) to "High"
+                    Priority.MEDIUM -> AccentIndigo to "Medium"
+                    Priority.LOW -> DarkTextSecondary to "Low"
                 }
                 TaskBadge(
                     text = pText,
-                    bg = pColor.copy(alpha = 0.12f),
+                    bg = pColor.copy(alpha = 0.20f),
                     textColor = pColor,
                 )
 
                 // Scheduled Time Badge
                 TaskBadge(
                     text = "⏰ ${task.scheduledTime}",
-                    bg = Color(0xFFFEF3C7),
-                    textColor = Color(0xFFD97706),
+                    bg = Color(0xFF78350F),
+                    textColor = Color(0xFFFDE68A),
                 )
 
                 Spacer(modifier = Modifier.weight(1f))
@@ -324,7 +341,8 @@ fun TaskCardItem(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(12.dp))
-                        .background(Color(0xFFEEF2FF))
+                        .background(DarkInputBg)
+                        .border(1.dp, DarkCardBorder, RoundedCornerShape(12.dp))
                         .clickable(onClick = onAiAnalyze)
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                 ) {
@@ -332,7 +350,7 @@ fun TaskCardItem(
                         Icon(
                             imageVector = Icons.Rounded.AutoAwesome,
                             contentDescription = null,
-                            tint = PrimaryBlue,
+                            tint = AccentCyan,
                             modifier = Modifier.size(12.dp),
                         )
                         Spacer(modifier = Modifier.width(4.dp))
@@ -340,7 +358,7 @@ fun TaskCardItem(
                             text = "AI Steps",
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
-                            color = PrimaryBlue,
+                            color = AccentCyan,
                         )
                     }
                 }

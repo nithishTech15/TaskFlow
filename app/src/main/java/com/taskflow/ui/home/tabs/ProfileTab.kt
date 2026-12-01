@@ -1,6 +1,8 @@
 package com.taskflow.ui.home.tabs
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,7 +44,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.taskflow.domain.model.User
-import com.taskflow.ui.theme.PrimaryBlue
+import com.taskflow.ui.theme.AccentIndigo
+import com.taskflow.ui.theme.DarkBgBase
+import com.taskflow.ui.theme.DarkCardBorder
+import com.taskflow.ui.theme.DarkCardSurface
+import com.taskflow.ui.theme.DarkInputBg
+import com.taskflow.ui.theme.DarkTextSecondary
+import com.taskflow.ui.theme.SplashSubtitleColor
 
 @Composable
 fun ProfileTab(
@@ -52,14 +60,14 @@ fun ProfileTab(
 ) {
     var notificationsEnabled by remember { mutableStateOf(true) }
     var aiSuggestionsEnabled by remember { mutableStateOf(true) }
-    var darkThemeEnabled by remember { mutableStateOf(false) }
+    var darkThemeEnabled by remember { mutableStateOf(true) }
 
     val scrollState = rememberScrollState()
 
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFFF8FAFC))
+            .background(DarkBgBase)
             .verticalScroll(scrollState)
             .padding(horizontal = 20.dp),
     ) {
@@ -69,17 +77,19 @@ fun ProfileTab(
             text = "Profile",
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF0F172A),
+            color = Color.White,
         )
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // User Avatar Card matching screenshot #4
+        // User Avatar Card matching Dark Splash Theme
         Card(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .border(1.dp, DarkCardBorder, RoundedCornerShape(20.dp)),
             shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(containerColor = Color.White),
-            elevation = CardDefaults.cardElevation(defaultElevation = 0.5.dp),
+            colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         ) {
             Row(
                 modifier = Modifier
@@ -93,7 +103,7 @@ fun ProfileTab(
                     modifier = Modifier
                         .size(56.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFF0F172A)),
+                        .background(AccentIndigo),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
@@ -111,13 +121,13 @@ fun ProfileTab(
                         text = user.name.ifBlank { "User" },
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF0F172A),
+                        color = Color.White,
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = user.email.ifBlank { "user@example.com" },
                         fontSize = 14.sp,
-                        color = Color(0xFF64748B),
+                        color = SplashSubtitleColor,
                     )
                 }
             }
@@ -127,10 +137,12 @@ fun ProfileTab(
 
         // Settings Items List Card
         Card(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .border(1.dp, DarkCardBorder, RoundedCornerShape(20.dp)),
             shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(containerColor = Color.White),
-            elevation = CardDefaults.cardElevation(defaultElevation = 0.5.dp),
+            colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         ) {
             Column(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -142,7 +154,7 @@ fun ProfileTab(
                     onCheckedChange = { notificationsEnabled = it },
                 )
 
-                HorizontalDivider(color = Color(0xFFF1F5F9))
+                HorizontalDivider(color = DarkCardBorder)
 
                 // AI Suggestions Toggle
                 SettingsSwitchRow(
@@ -151,7 +163,7 @@ fun ProfileTab(
                     onCheckedChange = { aiSuggestionsEnabled = it },
                 )
 
-                HorizontalDivider(color = Color(0xFFF1F5F9))
+                HorizontalDivider(color = DarkCardBorder)
 
                 // Dark Theme Toggle
                 SettingsSwitchRow(
@@ -160,12 +172,12 @@ fun ProfileTab(
                     onCheckedChange = { darkThemeEnabled = it },
                 )
 
-                HorizontalDivider(color = Color(0xFFF1F5F9))
+                HorizontalDivider(color = DarkCardBorder)
 
                 // Language
                 SettingsArrowRow(label = "Language")
 
-                HorizontalDivider(color = Color(0xFFF1F5F9))
+                HorizontalDivider(color = DarkCardBorder)
 
                 // Privacy
                 SettingsArrowRow(label = "Privacy")
@@ -181,10 +193,10 @@ fun ProfileTab(
                 .fillMaxWidth()
                 .height(52.dp),
             shape = RoundedCornerShape(24.dp),
-            border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFFFCA5A5)),
+            border = BorderStroke(1.5.dp, Color(0xFF991B1B)),
             colors = ButtonDefaults.outlinedButtonColors(
-                containerColor = Color.White,
-                contentColor = Color(0xFFDC2626),
+                containerColor = DarkCardSurface,
+                contentColor = Color(0xFFFCA5A5),
             ),
         ) {
             Row(
@@ -194,7 +206,7 @@ fun ProfileTab(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ExitToApp,
                     contentDescription = null,
-                    tint = Color(0xFFDC2626),
+                    tint = Color(0xFFFCA5A5),
                     modifier = Modifier.size(20.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
@@ -227,16 +239,16 @@ fun SettingsSwitchRow(
             text = label,
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
-            color = Color(0xFF0F172A),
+            color = Color.White,
         )
         Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = Color.White,
-                checkedTrackColor = PrimaryBlue,
+                checkedTrackColor = AccentIndigo,
                 uncheckedThumbColor = Color.White,
-                uncheckedTrackColor = Color(0xFFCBD5E1),
+                uncheckedTrackColor = DarkInputBg,
             ),
         )
     }
@@ -259,12 +271,12 @@ fun SettingsArrowRow(
             text = label,
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
-            color = Color(0xFF0F172A),
+            color = Color.White,
         )
         Icon(
             imageVector = Icons.AutoMirrored.Filled.ArrowForwardIos,
             contentDescription = null,
-            tint = Color(0xFF94A3B8),
+            tint = DarkTextSecondary,
             modifier = Modifier.size(16.dp),
         )
     }

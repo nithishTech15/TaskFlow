@@ -2,6 +2,8 @@ package com.taskflow.ui.home
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -37,7 +39,12 @@ import com.taskflow.ui.home.tabs.PlanTab
 import com.taskflow.ui.home.tabs.ProfileTab
 import com.taskflow.ui.home.tabs.ProjectsTab
 import com.taskflow.ui.task.TaskViewModel
-import com.taskflow.ui.theme.PrimaryBlue
+import com.taskflow.ui.theme.AccentIndigo
+import com.taskflow.ui.theme.DarkBgBase
+import com.taskflow.ui.theme.DarkCardBorder
+import com.taskflow.ui.theme.DarkCardSurface
+import com.taskflow.ui.theme.DarkInputBg
+import com.taskflow.ui.theme.DarkTextSecondary
 
 enum class HomeTab(
     val title: String,
@@ -61,10 +68,12 @@ fun HomeScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        containerColor = DarkBgBase,
         bottomBar = {
             NavigationBar(
-                containerColor = Color.White,
+                containerColor = DarkCardSurface,
                 tonalElevation = 8.dp,
+                modifier = Modifier.border(1.dp, DarkCardBorder),
             ) {
                 HomeTab.entries.forEach { tab ->
                     val isSelected = tab == selectedTab
@@ -85,11 +94,11 @@ fun HomeScreen(
                             )
                         },
                         colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = PrimaryBlue,
-                            selectedTextColor = PrimaryBlue,
-                            indicatorColor = Color(0xFFEEF2FF),
-                            unselectedIconColor = Color(0xFF94A3B8),
-                            unselectedTextColor = Color(0xFF94A3B8),
+                            selectedIconColor = AccentIndigo,
+                            selectedTextColor = AccentIndigo,
+                            indicatorColor = DarkInputBg,
+                            unselectedIconColor = DarkTextSecondary,
+                            unselectedTextColor = DarkTextSecondary,
                         ),
                     )
                 }
@@ -100,7 +109,7 @@ fun HomeScreen(
                 FloatingActionButton(
                     onClick = { showAddTaskDialog = true },
                     shape = CircleShape,
-                    containerColor = PrimaryBlue,
+                    containerColor = AccentIndigo,
                     contentColor = Color.White,
                 ) {
                     Icon(
@@ -114,6 +123,7 @@ fun HomeScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .background(DarkBgBase)
                 .padding(paddingValues),
         ) {
             Crossfade(

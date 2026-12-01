@@ -1,6 +1,7 @@
 package com.taskflow.ui.home.tabs
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,6 +24,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -37,9 +39,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.taskflow.ui.task.TaskViewModel
-import com.taskflow.ui.theme.PrimaryBlue
+import com.taskflow.ui.theme.AccentCyan
+import com.taskflow.ui.theme.AccentIndigo
+import com.taskflow.ui.theme.DarkBgBase
+import com.taskflow.ui.theme.DarkCardBorder
+import com.taskflow.ui.theme.DarkCardSurface
+import com.taskflow.ui.theme.DarkInputBg
+import com.taskflow.ui.theme.DarkTextSecondary
+import com.taskflow.ui.theme.SplashSubtitleColor
 
 @Composable
 fun ProjectsTab(
@@ -52,7 +60,7 @@ fun ProjectsTab(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFFF8FAFC))
+            .background(DarkBgBase)
             .padding(horizontal = 20.dp),
     ) {
         Spacer(modifier = Modifier.height(16.dp))
@@ -61,7 +69,7 @@ fun ProjectsTab(
             text = "Projects",
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF0F172A),
+            color = Color.White,
         )
 
         Spacer(modifier = Modifier.height(20.dp))
@@ -95,14 +103,15 @@ fun ProjectsTab(
                 )
             }
 
-            // AI Banner Card matching screenshot #3
+            // AI Banner Card matching Dark Splash Theme
             item {
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 8.dp),
+                        .padding(top = 8.dp)
+                        .border(1.dp, DarkCardBorder, RoundedCornerShape(24.dp)),
                     shape = RoundedCornerShape(24.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFFEEF2FF)),
+                    colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
                 ) {
                     Column(
                         modifier = Modifier.padding(20.dp),
@@ -111,7 +120,7 @@ fun ProjectsTab(
                             Icon(
                                 imageVector = Icons.Rounded.AutoAwesome,
                                 contentDescription = null,
-                                tint = PrimaryBlue,
+                                tint = AccentCyan,
                                 modifier = Modifier.size(20.dp),
                             )
                             Spacer(modifier = Modifier.width(8.dp))
@@ -119,7 +128,7 @@ fun ProjectsTab(
                                 text = "Create with AI",
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = PrimaryBlue,
+                                color = AccentCyan,
                             )
                         }
 
@@ -128,7 +137,7 @@ fun ProjectsTab(
                         Text(
                             text = "Describe a goal and I will build a project with tasks and deadlines.",
                             fontSize = 14.sp,
-                            color = Color(0xFF475569),
+                            color = SplashSubtitleColor,
                             lineHeight = 20.sp,
                         )
 
@@ -138,7 +147,7 @@ fun ProjectsTab(
                             onClick = { showAiDialog = true },
                             shape = RoundedCornerShape(20.dp),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = PrimaryBlue,
+                                containerColor = AccentIndigo,
                                 contentColor = Color.White,
                             ),
                         ) {
@@ -157,12 +166,22 @@ fun ProjectsTab(
     if (showAiDialog) {
         AlertDialog(
             onDismissRequest = { showAiDialog = false },
-            title = { Text("Describe your goal") },
+            containerColor = DarkCardSurface,
+            title = { Text("Describe your goal", color = Color.White) },
             text = {
                 OutlinedTextField(
                     value = aiPromptInput,
                     onValueChange = { aiPromptInput = it },
-                    placeholder = { Text("e.g. Build an Android app by Friday") },
+                    placeholder = { Text("e.g. Build an Android app by Friday", color = DarkTextSecondary) },
+                    shape = RoundedCornerShape(16.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = AccentIndigo,
+                        unfocusedBorderColor = DarkCardBorder,
+                        focusedContainerColor = DarkInputBg,
+                        unfocusedContainerColor = DarkInputBg,
+                        focusedTextColor = Color.White,
+                        unfocusedTextColor = Color.White,
+                    ),
                     modifier = Modifier.fillMaxWidth(),
                 )
             },
@@ -175,13 +194,14 @@ fun ProjectsTab(
                             showAiDialog = false
                         }
                     },
+                    colors = ButtonDefaults.buttonColors(containerColor = AccentIndigo),
                 ) {
                     Text("Generate Tasks")
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showAiDialog = false }) {
-                    Text("Cancel")
+                    Text("Cancel", color = SplashSubtitleColor)
                 }
             },
         )
@@ -196,10 +216,12 @@ fun ProjectProgressCard(
     percentageText: String,
 ) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(1.dp, DarkCardBorder, RoundedCornerShape(20.dp)),
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.5.dp),
+        colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
     ) {
         Column(
             modifier = Modifier.padding(18.dp),
@@ -213,12 +235,12 @@ fun ProjectProgressCard(
                     text = title,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF0F172A),
+                    color = Color.White,
                 )
                 Text(
                     text = taskCountText,
                     fontSize = 13.sp,
-                    color = Color(0xFF94A3B8),
+                    color = DarkTextSecondary,
                 )
             }
 
@@ -230,8 +252,8 @@ fun ProjectProgressCard(
                     .fillMaxWidth()
                     .height(8.dp)
                     .clip(RoundedCornerShape(4.dp)),
-                color = PrimaryBlue,
-                trackColor = Color(0xFFE2E8F0),
+                color = AccentIndigo,
+                trackColor = DarkInputBg,
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -240,7 +262,7 @@ fun ProjectProgressCard(
                 text = percentageText,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Medium,
-                color = Color(0xFF64748B),
+                color = SplashSubtitleColor,
             )
         }
     }

@@ -1,6 +1,7 @@
 package com.taskflow.ui.home.tabs
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -37,7 +38,14 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.taskflow.domain.model.Priority
 import com.taskflow.ui.task.TaskViewModel
-import com.taskflow.ui.theme.PrimaryBlue
+import com.taskflow.ui.theme.AccentCyan
+import com.taskflow.ui.theme.AccentIndigo
+import com.taskflow.ui.theme.DarkBgBase
+import com.taskflow.ui.theme.DarkCardBorder
+import com.taskflow.ui.theme.DarkCardSurface
+import com.taskflow.ui.theme.DarkInputBg
+import com.taskflow.ui.theme.DarkTextSecondary
+import com.taskflow.ui.theme.SplashSubtitleColor
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
@@ -60,7 +68,7 @@ fun PlanTab(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFFF8FAFC))
+            .background(DarkBgBase)
             .padding(horizontal = 20.dp),
     ) {
         Spacer(modifier = Modifier.height(16.dp))
@@ -75,20 +83,21 @@ fun PlanTab(
                 Text(
                     text = monthYearText,
                     fontSize = 12.sp,
-                    color = Color(0xFF94A3B8),
+                    color = SplashSubtitleColor,
                     fontWeight = FontWeight.Medium,
                 )
                 Text(
                     text = "Plan",
                     fontSize = 28.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF0F172A),
+                    color = Color.White,
                 )
             }
 
             Surface(
                 shape = RoundedCornerShape(20.dp),
-                color = Color(0xFFEEF2FF),
+                color = DarkCardSurface,
+                modifier = Modifier.border(1.dp, DarkCardBorder, RoundedCornerShape(20.dp)),
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -97,7 +106,7 @@ fun PlanTab(
                     Icon(
                         imageVector = Icons.Rounded.AutoAwesome,
                         contentDescription = null,
-                        tint = PrimaryBlue,
+                        tint = AccentCyan,
                         modifier = Modifier.size(14.dp),
                     )
                     Spacer(modifier = Modifier.width(4.dp))
@@ -105,7 +114,7 @@ fun PlanTab(
                         text = "AI scheduled",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = PrimaryBlue,
+                        color = AccentCyan,
                     )
                 }
             }
@@ -115,9 +124,11 @@ fun PlanTab(
 
         // SLM AI Schedule Analysis Card
         Card(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .border(1.dp, DarkCardBorder, RoundedCornerShape(20.dp)),
             shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFFEEF2FF)),
+            colors = CardDefaults.cardColors(containerColor = DarkCardSurface),
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Row(
@@ -129,7 +140,7 @@ fun PlanTab(
                         Icon(
                             imageVector = Icons.Rounded.AutoAwesome,
                             contentDescription = null,
-                            tint = PrimaryBlue,
+                            tint = AccentIndigo,
                             modifier = Modifier.size(16.dp),
                         )
                         Spacer(modifier = Modifier.width(6.dp))
@@ -137,13 +148,13 @@ fun PlanTab(
                             text = "SLM AI Model Schedule Analysis",
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Bold,
-                            color = PrimaryBlue,
+                            color = AccentIndigo,
                         )
                     }
 
                     Surface(
                         shape = RoundedCornerShape(12.dp),
-                        color = PrimaryBlue,
+                        color = AccentIndigo,
                     ) {
                         Text(
                             text = "${aiAnalysis.score}% Score",
@@ -160,7 +171,7 @@ fun PlanTab(
                 Text(
                     text = aiAnalysis.summaryText,
                     fontSize = 13.sp,
-                    color = Color(0xFF1E293B),
+                    color = Color.White,
                     fontWeight = FontWeight.SemiBold,
                 )
 
@@ -169,7 +180,7 @@ fun PlanTab(
                 Text(
                     text = "💡 ${aiAnalysis.recommendation}",
                     fontSize = 12.sp,
-                    color = Color(0xFF475569),
+                    color = SplashSubtitleColor,
                 )
 
                 if (allTasks.isNotEmpty()) {
@@ -178,7 +189,7 @@ fun PlanTab(
                         onClick = { viewModel.autoScheduleWithAi() },
                         shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = PrimaryBlue,
+                            containerColor = AccentIndigo,
                             contentColor = Color.White,
                         ),
                         modifier = Modifier.height(38.dp),
@@ -209,7 +220,8 @@ fun PlanTab(
                     modifier = Modifier
                         .width(44.dp)
                         .clip(RoundedCornerShape(16.dp))
-                        .background(if (isSelected) PrimaryBlue else Color.Transparent)
+                        .background(if (isSelected) AccentIndigo else Color.Transparent)
+                        .border(if (isSelected) 0.dp else 1.dp, if (isSelected) Color.Transparent else DarkCardBorder, RoundedCornerShape(16.dp))
                         .clickable { viewModel.setSelectedDate(date) }
                         .padding(vertical = 10.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -217,14 +229,14 @@ fun PlanTab(
                     Text(
                         text = date.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()),
                         fontSize = 12.sp,
-                        color = if (isSelected) Color.White.copy(alpha = 0.8f) else Color(0xFF64748B),
+                        color = if (isSelected) Color.White.copy(alpha = 0.8f) else SplashSubtitleColor,
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = date.dayOfMonth.toString(),
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
-                        color = if (isSelected) Color.White else Color(0xFF0F172A),
+                        color = Color.White,
                     )
                 }
             }
@@ -244,13 +256,13 @@ fun PlanTab(
                     text = "No tasks planned for this day",
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Medium,
-                    color = Color(0xFF94A3B8),
+                    color = DarkTextSecondary,
                 )
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     text = "Tap + at the bottom to add a new task",
                     fontSize = 13.sp,
-                    color = Color(0xFFCBD5E1),
+                    color = DarkTextSecondary,
                 )
             }
         } else {
@@ -268,19 +280,20 @@ fun PlanTab(
                             text = task.scheduledTime,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF475569),
+                            color = SplashSubtitleColor,
                             modifier = Modifier.width(72.dp),
                         )
 
                         Card(
                             modifier = Modifier
                                 .weight(1f)
-                                .height(68.dp),
+                                .height(68.dp)
+                                .border(1.dp, DarkCardBorder, RoundedCornerShape(20.dp)),
                             shape = RoundedCornerShape(20.dp),
                             colors = CardDefaults.cardColors(
-                                containerColor = if (isHigh) PrimaryBlue else Color.White,
+                                containerColor = if (isHigh) AccentIndigo else DarkCardSurface,
                             ),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 0.5.dp),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
                         ) {
                             Column(
                                 modifier = Modifier
@@ -297,17 +310,17 @@ fun PlanTab(
                                         text = task.title,
                                         fontSize = 15.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = if (isHigh) Color.White else Color(0xFF0F172A),
+                                        color = Color.White,
                                     )
                                     Surface(
                                         shape = RoundedCornerShape(8.dp),
-                                        color = if (isHigh) Color.White.copy(alpha = 0.2f) else Color(0xFFEEF2FF),
+                                        color = if (isHigh) Color.White.copy(alpha = 0.2f) else DarkInputBg,
                                     ) {
                                         Text(
                                             text = task.aiTag,
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.Bold,
-                                            color = if (isHigh) Color.White else PrimaryBlue,
+                                            color = if (isHigh) Color.White else AccentCyan,
                                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                                         )
                                     }
@@ -316,7 +329,7 @@ fun PlanTab(
                                 Text(
                                     text = "${task.category.emoji} ${task.category.label} • ${task.priority.label} Priority (${task.estimatedMinutes} min)",
                                     fontSize = 12.sp,
-                                    color = if (isHigh) Color.White.copy(alpha = 0.85f) else Color(0xFF94A3B8),
+                                    color = if (isHigh) Color.White.copy(alpha = 0.85f) else SplashSubtitleColor,
                                 )
                             }
                         }

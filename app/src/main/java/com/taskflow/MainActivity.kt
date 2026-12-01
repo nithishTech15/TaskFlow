@@ -12,7 +12,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.LaunchedEffect
@@ -60,7 +59,6 @@ class MainActivity : ComponentActivity() {
         setContent {
             var showSplash by rememberSaveable { mutableStateOf(true) }
             val user by authViewModel.userState.collectAsStateWithLifecycle()
-            val isDarkTheme = isSystemInDarkTheme()
 
             // Compute current screen state
             val currentScreenState = when {
@@ -70,16 +68,10 @@ class MainActivity : ComponentActivity() {
                 else -> ScreenState.MAIN_TASK
             }
 
-            LaunchedEffect(currentScreenState, isDarkTheme) {
-                val useDarkBars = currentScreenState == ScreenState.SPLASH || isDarkTheme
-                val barStyle = if (useDarkBars) {
-                    SystemBarStyle.dark(Color.TRANSPARENT)
-                } else {
-                    SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-                }
+            LaunchedEffect(Unit) {
                 enableEdgeToEdge(
-                    statusBarStyle = barStyle,
-                    navigationBarStyle = barStyle,
+                    statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+                    navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
                 )
             }
 
