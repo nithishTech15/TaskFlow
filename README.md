@@ -95,7 +95,7 @@ The migration logic is safely handled by `MIGRATION_1_2` using SQLite table reco
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/your-username/TaskFlow.git
+   git clone https://github.com/nithishTech15/TaskFlow.git
    cd TaskFlow
    ```
 
