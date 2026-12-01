@@ -50,6 +50,10 @@ class DefaultTaskRepository @Inject constructor(
 
     override suspend fun clearCompleted(): Int = taskDao.deleteCompleted()
 
+    override suspend fun deleteAllTasks() {
+        taskDao.deleteAll()
+    }
+
     override suspend fun syncFromRemote(): Result<Int> = try {
         val today = LocalDate.now()
         val now = System.currentTimeMillis()

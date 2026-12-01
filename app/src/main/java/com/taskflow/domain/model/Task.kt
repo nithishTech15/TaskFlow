@@ -3,8 +3,7 @@ package com.taskflow.domain.model
 import java.time.LocalDate
 
 /**
- * UI/domain representation of a task. Decoupled from the Room entity so the
- * persistence layer can evolve without leaking into the UI.
+ * UI/domain representation of a task with AI scheduling and indicator properties.
  */
 data class Task(
     val id: Long = 0L,
@@ -17,6 +16,9 @@ data class Task(
     val createdAt: Long = System.currentTimeMillis(),
     val completedAt: Long? = null,
     val remoteId: Long? = null,
+    val scheduledTime: String = "10:00 AM",
+    val estimatedMinutes: Int = 30,
+    val aiTag: String = "⚡ AI Scheduled",
 ) {
     val isNew: Boolean get() = id == 0L
 

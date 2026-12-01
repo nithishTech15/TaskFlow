@@ -19,3 +19,10 @@ val SplashBlurMagenta = Color(0xFFC026D3)
 val SplashTitleColor = Color(0xFFFFFFFF)
 val SplashSubtitleColor = Color(0xFFD6D3F5)
 val SplashAccentSparkle = Color(0xFFA5B4FC)
+
+// Brand UI Palette matching design screenshot
+val PrimaryBlue = Color(0xFF3B52E1)
+val PrimaryBlueLight = Color(0xFFEEF2FF)
+val SurfaceBgLight = Color(0xFFF8FAFC)
+val TextPrimaryDark = Color(0xFF0F172A)
+val TextSecondarySlate = Color(0xFF64748B)

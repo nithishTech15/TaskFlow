@@ -1,4 +1,4 @@
-package com.taskflow.ui.task
+package com.taskflow.ui.Entry
 
 import android.os.Build
 import androidx.compose.animation.core.Animatable

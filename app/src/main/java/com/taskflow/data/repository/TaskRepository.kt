@@ -24,6 +24,8 @@ interface TaskRepository {
 
     suspend fun clearCompleted(): Int
 
+    suspend fun deleteAllTasks()
+
     /** Imports tasks from the remote API. Returns the number of newly added tasks. */
     suspend fun syncFromRemote(): Result<Int>
 }

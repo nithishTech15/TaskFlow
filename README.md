@@ -14,8 +14,10 @@
   - Delete unwanted tasks.
   - Automatic local database storage so your data is always accessible offline.
 - 🔄 **Remote Cloud Sync**: Seamlessly fetch and merge remote tasks from a REST API (`JSONPlaceholder`) into the local database while preventing duplicates via `remoteId` indexing.
-- 🗃️ **Robust Database Migration**: Embedded SQLite schema migrations (v1 to v2) supporting task priorities, categories (`Personal`, `Work`, `Study`, `Health`, `Shopping`), due dates, and completion timestamps.
-- ⚙️ **User Preferences**: Integrated **Jetpack DataStore Preferences** to manage user settings such as custom user names, theme modes (Light/Dark/System), and dynamic color toggle.
+- 🗃️ **Robust Database Migration**: Embedded SQLite schema migrations (v1 to v3) supporting task priorities, categories (`Personal`, `Work`, `Study`, `Health`, `Shopping`), due dates, completion timestamps, and user authentication tables.
+- 👤 **Room User Persistence**: Integrated Room SQLite `users` table to securely store user registration and login state (Name, Email, Password, Onboarding status, and active session).
+- 🤖 **Embedded Local AI Engine**: Parses natural language goals (e.g., *"Meeting tomorrow at 3pm urgent work"*) into structured tasks with titles, priorities, categories, deadlines, and scheduled alarm times.
+- ⏰ **Local Exact Alarm Notifications**: Integrated Android `AlarmManager` and `NotificationChannel` (`TaskAlarmReceiver`) to deliver exact local alarm notifications with sound and vibration at scheduled task times.
 
 ---
 
@@ -26,27 +28,27 @@ TaskFlow follows **Google's Recommended Android Architecture Guidelines** utiliz
 ```
 com.taskflow
 ├── data
-│   ├── local          # Room Database (AppDatabase, TaskDao, TaskEntity, Migrations)
+│   ├── local          # Room Database (AppDatabase, TaskDao, TaskEntity, UserDao, UserEntity, Migrations)
 │   ├── remote         # Retrofit API Service (TaskApiService, TodoDto)
-│   ├── preferences    # Jetpack DataStore (UserPreferencesRepository)
-│   └── repository     # Data repositories (TaskRepository, DefaultTaskRepository)
-├── di                 # Dagger Hilt Modules (DatabaseModule, NetworkModule, PreferencesModule, RepositoryModule)
+│   └── repository     # Data repositories (TaskRepository, UserRepository, DefaultTaskRepository, DefaultUserRepository)
+├── di                 # Dagger Hilt Modules (DatabaseModule, NetworkModule, RepositoryModule)
 ├── domain
-│   └── model          # Business logic entities (Task, Priority, Category)
+│   └── model          # Business logic entities (Task, Priority, Category, User)
 └── ui
-    ├── task           # Compose screens & ViewModels (TaskScreen, TaskViewModel, SplashScreen)
+    ├── Entry          # Splash, AI Onboarding, Login screens & AuthViewModel
+    ├── task           # TaskScreen & TaskViewModel
     └── theme          # Material 3 Color schemes, Typography, and Themes
 ```
 
 ### Data Flow Diagram
 
 ```
-[ Compose UI ] ◄──StateFlow── [ TaskViewModel ] ◄──Flow── [ DefaultTaskRepository ]
-      │                                                           │          │
-    User                                                       (Local)    (Remote)
-   Action                                                         │          │
-      ▼                                                           ▼          ▼
-[ ViewModel ] ────────────────────────────────────────────► [ Room DB ] ◄── [ Retrofit API ]
+[ Compose UI ] ◄──StateFlow── [ ViewModels ] ◄──Flow── [ Repositories ]
+      │                                                     │         │
+    User                                                 (Local)   (Remote)
+   Action                                                   │         │
+      ▼                                                     ▼         ▼
+[ ViewModels ] ────────────────────────────────────► [ Room DB ] ◄── [ Retrofit API ]
 ```
 
 ---
@@ -58,8 +60,7 @@ com.taskflow
 | **Language** | [Kotlin](https://kotlinlang.org/) | 100% Idiomatic Kotlin with Coroutines & Flow |
 | **UI Framework** | [Jetpack Compose](https://developer.android.com/jetpack/compose) | Declarative UI toolkit with Material 3 |
 | **Dependency Injection** | [Hilt (Dagger)](https://dagger.dev/hilt/) | Modern dependency injection framework |
-| **Local Database** | [Room Persistence Library](https://developer.android.com/training/data-storage/room) | SQLite ORM with Kotlin Coroutines & Flow support |
-| **Preferences** | [Jetpack DataStore](https://developer.android.com/topic/libraries/architecture/datastore) | Asynchronous key-value storage replacing SharedPreferences |
+| **Local Database** | [Room Persistence Library](https://developer.android.com/training/data-storage/room) | SQLite ORM storing Tasks & Users with Kotlin Coroutines & Flow |
 | **Networking** | [Retrofit 2](https://square.github.io/retrofit/) & [OkHttp 3](https://square.github.io/okhttp/) | Type-safe REST client for remote synchronization |
 | **JSON Parser** | [Gson](https://github.com/google/gson) | JSON conversion for network DTOs |
 | **Code Generation** | [KSP (Kotlin Symbol Processing)](https://kotlinlang.org/docs/ksp-overview.html) | High-performance annotation compiler for Room & Hilt |
@@ -68,18 +69,12 @@ com.taskflow
 
 ## 💾 Database Schema & Migrations
 
-The database (`task_flow_database`) uses **Room** to store tasks locally.
+The database (`task_flow_database`) uses **Room** to store tasks and user account details locally.
 
-### Schema Evolution (v1 ➔ v2)
+### Schema Evolution (v1 ➔ v2 ➔ v3)
 - **v1**: Contained basic task attributes (`id`, `title`, `description`, `isCompleted`).
-- **v2**: Upgraded table structure to support:
-  - `priority` (LOW, MEDIUM, HIGH)
-  - `category` (PERSONAL, WORK, STUDY, HEALTH, SHOPPING)
-  - `dueDate` (Epoch day timestamp)
-  - `createdAt` & `completedAt` timestamps
-  - `remoteId` (Unique index for API synchronization)
-
-The migration logic is safely handled by `MIGRATION_1_2` using SQLite table reconstruction to preserve user data.
+- **v2**: Upgraded table structure to support task priorities, categories, due dates, timestamps, and remote IDs (`MIGRATION_1_2`).
+- **v3**: Added `users` table (`MIGRATION_2_3`) for persistent user account storage (`name`, `email`, `passwordHash`, `isLoggedIn`, `hasCompletedOnboarding`, `createdAt`).
 
 ---
 

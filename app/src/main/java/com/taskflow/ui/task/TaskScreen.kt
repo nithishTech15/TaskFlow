@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Refresh
@@ -19,6 +20,8 @@ import com.taskflow.domain.model.Task
 @Composable
 fun TaskScreen(
     viewModel: TaskViewModel,
+    userName: String = "",
+    onLogout: () -> Unit = {},
 ) {
     val tasks by viewModel.tasks.collectAsStateWithLifecycle()
     var title by remember { mutableStateOf("") }
@@ -27,10 +30,26 @@ fun TaskScreen(
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text("TaskFlow") },
+                title = {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("TaskFlow", style = MaterialTheme.typography.titleMedium)
+                        if (userName.isNotBlank()) {
+                            Text(
+                                text = "Welcome, $userName",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                    }
+                },
                 actions = {
                     IconButton(onClick = { viewModel.refresh() }) {
                         Icon(Icons.Default.Refresh, contentDescription = "Refresh Tasks")
+                    }
+                    if (userName.isNotBlank()) {
+                        IconButton(onClick = onLogout) {
+                            Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = "Log Out")
+                        }
                     }
                 }
             )
