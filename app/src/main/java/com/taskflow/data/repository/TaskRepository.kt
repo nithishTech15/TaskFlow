@@ -1,42 +1,29 @@
 package com.taskflow.data.repository
 
-import com.taskflow.data.local.TaskDao
-import com.taskflow.data.local.TaskEntity
-import com.taskflow.data.remote.TaskApiService
+import com.taskflow.domain.model.Task
 import kotlinx.coroutines.flow.Flow
-import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
-class TaskRepository @Inject constructor(
-    private val taskDao: TaskDao,
-    private val apiService: TaskApiService
-) {
-    val allTasks: Flow<List<TaskEntity>> = taskDao.getAllTasks()
+/**
+ * Single source of truth for tasks. Room is the source of truth (offline-first);
+ * the network only feeds data into the database.
+ */
+interface TaskRepository {
+    fun observeTasks(): Flow<List<Task>>
 
-    suspend fun insertTask(task: TaskEntity) {
-        taskDao.insertTask(task)
-    }
+    suspend fun getTask(id: Long): Task?
 
-    suspend fun deleteTask(task: TaskEntity) {
-        taskDao.deleteTask(task)
-    }
+    /** Inserts a new task (id == 0) or updates an existing one. Returns the task id. */
+    suspend fun saveTask(task: Task): Long
 
-    suspend fun refreshTasks() {
-        try {
-            val remoteTasks = apiService.getTasks()
-            val entities = remoteTasks.map { dto ->
-                TaskEntity(
-                    title = dto.title,
-                    description = dto.description ?: "",
-                    isCompleted = dto.completed ?: false
-                )
-            }
-            for (entity in entities) {
-                taskDao.insertTask(entity)
-            }
-        } catch (e: Exception) {
-            // Handle error or offline fallback
-        }
-    }
+    suspend fun setCompleted(task: Task, completed: Boolean)
+
+    suspend fun deleteTask(task: Task)
+
+    /** Re-inserts a previously deleted task keeping its original id (used for undo). */
+    suspend fun restoreTask(task: Task)
+
+    suspend fun clearCompleted(): Int
+
+    /** Imports tasks from the remote API. Returns the number of newly added tasks. */
+    suspend fun syncFromRemote(): Result<Int>
 }

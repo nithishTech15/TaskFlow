@@ -1,14 +1,13 @@
 package com.taskflow.data.remote
 
-import retrofit2.http.Body
 import retrofit2.http.GET
-import retrofit2.http.POST
+import retrofit2.http.Query
 
 interface TaskApiService {
 
-    @GET("tasks")
-    suspend fun getTasks(): List<TaskDto>
-
-    @POST("tasks")
-    suspend fun createTask(@Body task: TaskDto): TaskDto
+    @GET("todos")
+    suspend fun getTodos(
+        @Query("userId") userId: Int = 1,
+        @Query("_limit") limit: Int = 12,
+    ): List<TodoDto>
 }

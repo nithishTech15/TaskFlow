@@ -13,12 +13,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.taskflow.data.local.TaskEntity
+import com.taskflow.domain.model.Task
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TaskScreen(
-    viewModel: TaskViewModel
+    viewModel: TaskViewModel,
 ) {
     val tasks by viewModel.tasks.collectAsStateWithLifecycle()
     var title by remember { mutableStateOf("") }
@@ -26,8 +26,8 @@ fun TaskScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("TaskFlow - API & Room MVVM") },
+            CenterAlignedTopAppBar(
+                title = { Text("TaskFlow") },
                 actions = {
                     IconButton(onClick = { viewModel.refresh() }) {
                         Icon(Icons.Default.Refresh, contentDescription = "Refresh Tasks")
@@ -75,10 +75,11 @@ fun TaskScreen(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(tasks) { task ->
+                items(tasks, key = { it.id }) { task ->
                     TaskItem(
                         task = task,
-                        onDelete = { viewModel.deleteTask(task) }
+                        onToggleComplete = { completed -> viewModel.toggleCompleted(task, completed) },
+                        onDelete = { viewModel.deleteTask(task) },
                     )
                 }
             }
@@ -88,8 +89,9 @@ fun TaskScreen(
 
 @Composable
 fun TaskItem(
-    task: TaskEntity,
-    onDelete: () -> Unit
+    task: Task,
+    onToggleComplete: (Boolean) -> Unit,
+    onDelete: () -> Unit,
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -102,6 +104,10 @@ fun TaskItem(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
+            Checkbox(
+                checked = task.isCompleted,
+                onCheckedChange = onToggleComplete,
+            )
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = task.title, style = MaterialTheme.typography.titleMedium)
                 if (task.description.isNotBlank()) {

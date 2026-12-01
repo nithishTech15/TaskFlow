@@ -3,6 +3,7 @@ package com.taskflow.di
 import android.content.Context
 import androidx.room.Room
 import com.taskflow.data.local.AppDatabase
+import com.taskflow.data.local.MIGRATION_1_2
 import com.taskflow.data.local.TaskDao
 import dagger.Module
 import dagger.Provides
@@ -17,17 +18,11 @@ object DatabaseModule {
 
     @Provides
     @Singleton
-    fun provideAppDatabase(@ApplicationContext context: Context): AppDatabase {
-        return Room.databaseBuilder(
-            context,
-            AppDatabase::class.java,
-            "task_flow_database"
-        ).build()
-    }
+    fun provideAppDatabase(@ApplicationContext context: Context): AppDatabase =
+        Room.databaseBuilder(context, AppDatabase::class.java, AppDatabase.NAME)
+            .addMigrations(MIGRATION_1_2)
+            .build()
 
     @Provides
-    @Singleton
-    fun provideTaskDao(appDatabase: AppDatabase): TaskDao {
-        return appDatabase.taskDao()
-    }
+    fun provideTaskDao(appDatabase: AppDatabase): TaskDao = appDatabase.taskDao()
 }
