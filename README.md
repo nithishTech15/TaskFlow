@@ -96,7 +96,7 @@ com.taskflow
 
 ---
 
-## 💾 Database Schema & Migrations
+## 💾 Database Schema & Migrations //
 
 The database (`task_flow_database`) uses **Room** to store tasks and user account details locally.
 
